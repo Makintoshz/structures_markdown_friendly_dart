@@ -4,10 +4,10 @@
 
 Also available in Python: [structures_markdown_friendly_python](https://github.com/Makintoshz/structures_markdown_friendly_python).
 
-A small Dart script that turns a project's folder structure into a Markdown list.
+A small Dart script that turns a project's folder structure into a tree with 📂 folder and 📄 file icons.
 
-It walks through a folder and all its subfolders, sorts the names, and writes the tree to `structure.txt` as a nested Markdown list.\
-Paste the result into a README, an issue or a chat, and it shows up as a clean tree.
+It walks through a folder and all its subfolders, sorts the names, and writes the tree to `structure.txt`, drawn with `┣`, `┗` and `┃` lines.\
+Paste the result into a chat as is, or into a README or an issue inside a code block (```` ``` ````) so Markdown keeps the lines.
 
 The script only reads your folders; the one file it writes is `structure.txt`, which is replaced if it already exists.\
 `.DS_Store` files are skipped.
@@ -35,22 +35,26 @@ The tree is saved to `structure.txt` in the same place.
 This repository ships a sample Flutter project in the [demo](demo) folder.\
 Run the command above in this folder, and `structure.txt` will start like this:
 
-```markdown
-- demo
-  - main.dart
-  - src
-    - core
-      - constants
-        - colors.dart
-      - di
-        - injection.dart
-      - error
-        - exceptions.dart
-        - failures.dart
-    - features
-      - todos
-        - data
-          ...
+```text
+📂 demo
+┃
+┣ 📄 main.dart
+┗ 📂 src
+  ┣ 📂 core
+  ┃ ┣ 📂 constants
+  ┃ ┃ ┗ 📄 colors.dart
+  ┃ ┃
+  ┃ ┣ 📂 di
+  ┃ ┃ ┗ 📄 injection.dart
+  ┃ ┃
+  ┃ ┗ 📂 error
+  ┃   ┣ 📄 exceptions.dart
+  ┃   ┗ 📄 failures.dart
+  ┃
+  ┣ 📂 features
+  ┃ ┗ 📂 todos
+  ┃   ┣ 📂 data
+  ...
 ```
 
 ## License

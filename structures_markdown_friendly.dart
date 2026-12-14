@@ -1,21 +1,25 @@
 //dart run structures_markdown_friendly.dart
 import 'dart:io';
 
-void buildTree(Directory dir, String indent, IOSink sink) {
-  sink.writeln('$indent- ${dir.path.split(Platform.pathSeparator).last}');
-  final newIndent = '$indent  ';
-  final entries = dir.listSync()..sort((a, b) => a.path.compareTo(b.path));
+String nameOf(FileSystemEntity entity) =>
+    entity.path.split(Platform.pathSeparator).last;
 
-  for (var entity in entries) {
-    final name = entity.path.split(Platform.pathSeparator).last;
-    if (name == '.DS_Store') continue;
+List<FileSystemEntity> childrenOf(Directory dir) =>
+    dir.listSync().where((e) => nameOf(e) != '.DS_Store').toList()
+      ..sort((a, b) => a.path.compareTo(b.path));
+
+void buildTree(Directory dir, String prefix, IOSink sink) {
+  final entries = childrenOf(dir);
+
+  for (var i = 0; i < entries.length; i++) {
+    final entity = entries[i];
+    final isLast = i == entries.length - 1;
+    final icon = entity is Directory ? '📂' : '📄';
+    sink.writeln('$prefix${isLast ? '┗' : '┣'} $icon ${nameOf(entity)}');
 
     if (entity is Directory) {
-      buildTree(entity, newIndent, sink);
-    } else if (entity is File) {
-      sink.writeln(
-        '$newIndent- ${entity.path.split(Platform.pathSeparator).last}',
-      );
+      buildTree(entity, '$prefix${isLast ? '  ' : '┃ '}', sink);
+      if (!isLast && childrenOf(entity).isNotEmpty) sink.writeln('$prefix┃');
     }
   }
 }
@@ -25,6 +29,8 @@ void main() {
   final output = File('structure.txt').openWrite();
 
   if (dir.existsSync()) {
+    output.writeln('📂 ${nameOf(dir)}');
+    output.writeln('┃');
     buildTree(dir, '', output);
     output.close();
     print('Saved to structure.txt');

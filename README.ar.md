@@ -4,10 +4,10 @@ English: [README.md](README.md).
 
 فيه نسخة بايثون من السكربت: [structures_markdown_friendly_python](https://github.com/Makintoshz/structures_markdown_friendly_python).
 
-سكربت Dart صغير يحوّل هيكل مجلدات المشروع لقائمة Markdown.
+سكربت Dart صغير يحوّل هيكل مجلدات المشروع لشجرة فيها أيقونة 📂 للمجلدات و📄 للملفات.
 
-يمر على المجلد وكل المجلدات اللي داخله، يرتّب الأسماء، ويكتب الشجرة في ملف `structure.txt` على شكل قائمة Markdown متداخلة.\
-الصق النتيجة في README أو issue أو محادثة، وتطلع لك شجرة مرتّبة.
+يمر على المجلد وكل المجلدات اللي داخله، يرتّب الأسماء، ويكتب الشجرة في ملف `structure.txt` مرسومة بخطوط `┣` و`┗` و`┃`.\
+الصق النتيجة في محادثة زي ما هي، أو في README أو issue داخل code block (```` ``` ````) عشان Markdown يحافظ على الخطوط.
 
 السكربت يقرأ المجلدات بس، والملف الوحيد اللي يكتبه هو `structure.txt`، وإذا كان موجود ينكتب فوقه.\
 ملفات `.DS_Store` يتجاهلها.
@@ -35,22 +35,26 @@ dart run structures_markdown_friendly.dart
 في المستودع مشروع Flutter تجريبي داخل مجلد [demo](demo).\
 شغّل الأمر فوق في هذا المجلد، وبيبدأ `structure.txt` كذا:
 
-```markdown
-- demo
-  - main.dart
-  - src
-    - core
-      - constants
-        - colors.dart
-      - di
-        - injection.dart
-      - error
-        - exceptions.dart
-        - failures.dart
-    - features
-      - todos
-        - data
-          ...
+```text
+📂 demo
+┃
+┣ 📄 main.dart
+┗ 📂 src
+  ┣ 📂 core
+  ┃ ┣ 📂 constants
+  ┃ ┃ ┗ 📄 colors.dart
+  ┃ ┃
+  ┃ ┣ 📂 di
+  ┃ ┃ ┗ 📄 injection.dart
+  ┃ ┃
+  ┃ ┗ 📂 error
+  ┃   ┣ 📄 exceptions.dart
+  ┃   ┗ 📄 failures.dart
+  ┃
+  ┣ 📂 features
+  ┃ ┗ 📂 todos
+  ┃   ┣ 📂 data
+  ...
 ```
 
 ## الرخصة
